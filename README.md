@@ -10,7 +10,7 @@ fork from https://github.com/tanvach/clocksync
 
 This project is a maintained fork of `nisejjy` by SASAKI Taroh, customized for modern hardware (M5 Atom Lite, ESP32, ESP32-C3, ESP32-S3).
 
-**[Install from the browser](https://github.com/karis007/clocksync/)** · **[v2.0.0 release](https://github.com/tanvach/clocksync/releases/tag/v2.0.0)** · [All releases](https://github.com/tanvach/clocksync/releases)
+**[Install from the browser](https://karis007.github.io/clocksync/)** · **[v2.0.0 release](https://github.com/tanvach/clocksync/releases/tag/v2.0.0)** · [All releases](https://github.com/tanvach/clocksync/releases)
 
 ![The clocksync web UI: live clock, the signal being sent this minute, and settings](docs/images/web-ui.png)
 
@@ -88,7 +88,7 @@ The antenna pin can be changed in the web UI (Advanced → Antenna pin). Edit [`
 
 ### 2. Upload
 
-**Easiest: install from the browser.** Open **[tanvach.github.io/clocksync](https://github.com/karis007/clocksync/)** in Chrome or Edge on a computer, pick your board, plug it in by USB and press **Install clocksync**. Nothing to install, no code to compile.
+**Easiest: install from the browser.** Open **[https://karis007.github.io/clocksync/]** in Chrome or Edge on a computer, pick your board, plug it in by USB and press **Install clocksync**. Nothing to install, no code to compile.
 
 <img src="docs/images/installer.png" alt="The browser installer" width="560">
 
