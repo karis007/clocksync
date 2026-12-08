@@ -1,4 +1,26 @@
 # clocksync (v2.0)
+fork from https://github.com/tanvach/clocksync
+
+-------------change log ----
+--timecode.cpp
+-before change
+{ "LHHHHHHHHH", "LLHHHHHHHH", "LLLHHHHHHH", "LLLLHHHHHH", "LLLLLLLLLL" },
+-after change
+{ "LHHHHHHHHH", "LLHHHHHHHH", "LLLHHHHHHH", "LLLLHHHHHH", "HHHHHHHHHH" },
+
+--test/test_timecode.cpp
+-before change
+check_shapes(TC_BPC, legacy::sp_bpc, l5, n5, 5);
+-after change
+// BPC: first four symbols retain v1.3 compatibility.
+// Marker is intentionally changed to an unmodulated carrier.
+check_shapes(TC_BPC, legacy::sp_bpc, l5, n5, 4);
+// BPC marker: full carrier for all 10 tenths.
+CHECK_STR(tc_shape(TC_BPC, TC_SYM_MARK), "HHHHHHHHHH");
+for (int tenth = 0; tenth < 10; tenth++) {
+    CHECK(tc_carrier_high(TC_BPC, TC_SYM_MARK, tenth) == 1);
+}
+------------------------------
 
 **ESP32 Fake Radio Clock Station**
 
@@ -6,7 +28,7 @@
 
 This project is a maintained fork of `nisejjy` by SASAKI Taroh, customized for modern hardware (M5 Atom Lite, ESP32, ESP32-C3, ESP32-S3).
 
-**[Install from the browser](https://tanvach.github.io/clocksync/)** · **[v2.0.0 release](https://github.com/tanvach/clocksync/releases/tag/v2.0.0)** · [All releases](https://github.com/tanvach/clocksync/releases)
+**[Install from the browser](https://github.com/karis007/clocksync/)** · **[v2.0.0 release](https://github.com/tanvach/clocksync/releases/tag/v2.0.0)** · [All releases](https://github.com/tanvach/clocksync/releases)
 
 ![The clocksync web UI: live clock, the signal being sent this minute, and settings](docs/images/web-ui.png)
 
@@ -84,7 +106,7 @@ The antenna pin can be changed in the web UI (Advanced → Antenna pin). Edit [`
 
 ### 2. Upload
 
-**Easiest: install from the browser.** Open **[tanvach.github.io/clocksync](https://tanvach.github.io/clocksync/)** in Chrome or Edge on a computer, pick your board, plug it in by USB and press **Install clocksync**. Nothing to install, no code to compile.
+**Easiest: install from the browser.** Open **[tanvach.github.io/clocksync](https://github.com/karis007/clocksync/)** in Chrome or Edge on a computer, pick your board, plug it in by USB and press **Install clocksync**. Nothing to install, no code to compile.
 
 <img src="docs/images/installer.png" alt="The browser installer" width="560">
 
