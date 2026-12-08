@@ -1,46 +1,7 @@
 # clocksync (v2.0)
 fork from https://github.com/tanvach/clocksync
 
--------------change log ----
 
---timecode.cpp
-
--before change
-
-{ "LHHHHHHHHH", "LLHHHHHHHH", "LLLHHHHHHH", "LLLLHHHHHH", "LLLLLLLLLL" },
-
--after change
-
-{ "LHHHHHHHHH", "LLHHHHHHHH", "LLLHHHHHHH", "LLLLHHHHHH", "HHHHHHHHHH" },
-
-
-
---test/test_timecode.cpp
-
--before change
-
-check_shapes(TC_BPC, legacy::sp_bpc, l5, n5, 5);
-
--after change
-
-// BPC: first four symbols retain v1.3 compatibility.
-
-// Marker is intentionally changed to an unmodulated carrier.
-
-check_shapes(TC_BPC, legacy::sp_bpc, l5, n5, 4);
-
-// BPC marker: full carrier for all 10 tenths.
-
-CHECK_STR(tc_shape(TC_BPC, TC_SYM_MARK), "HHHHHHHHHH");
-
-for (int tenth = 0; tenth < 10; tenth++) {
-
-    CHECK(tc_carrier_high(TC_BPC, TC_SYM_MARK, tenth) == 1);
-    
-}
-
-
-------------------------------
 
 
 **ESP32 Fake Radio Clock Station**
