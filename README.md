@@ -2,6 +2,7 @@
 fork from https://github.com/tanvach/clocksync
 
 
+bpc work now
 
 
 **ESP32 Fake Radio Clock Station**
