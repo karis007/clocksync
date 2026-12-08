@@ -35,7 +35,7 @@ static const char *const SHAPES[TC_STATION_COUNT][TC_SYM_COUNT] = {
   // MSF: symbol = A bit + 2 * B bit; the minute mark is 0.5 s off.
   { "LHHHHHHHHH", "LLHHHHHHHH", "LHLHHHHHHH", "LLLHHHHHHH", "LLLLLHHHHH" },
   // BPC: quaternary, 0.1 s .. 0.4 s low.
-  { "LHHHHHHHHH", "LLHHHHHHHH", "LLLHHHHHHH", "LLLLHHHHHH", "LLLLLLLLLL" },
+  { "LHHHHHHHHH", "LLHHHHHHHH", "LLLHHHHHHH", "LLLLHHHHHH", "HHHHHHHHHH" },
 };
 
 // -- field helpers ----------------------------------------------------------
