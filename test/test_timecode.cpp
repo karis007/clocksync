@@ -439,7 +439,14 @@ static void test_shapes() {
   check_shapes(TC_MSF, legacy::sp_msf, lm, nm, 4);
   const int l5[] = { 0, 1, 2, 3, 4 }, n5[] = { 0, 1, 2, 3, TC_SYM_MARK };
   check_shapes(TC_BSF, legacy::sp_bsf, l5, n5, 5);
-  check_shapes(TC_BPC, legacy::sp_bpc, l5, n5, 5);
+  // BPC: first four symbols retain v1.3 compatibility.
+  // Marker is intentionally changed to an unmodulated carrier.
+  check_shapes(TC_BPC, legacy::sp_bpc, l5, n5, 4);
+  // BPC marker: full carrier for all 10 tenths.
+  CHECK_STR(tc_shape(TC_BPC, TC_SYM_MARK), "HHHHHHHHHH");
+  for (int tenth = 0; tenth < 10; tenth++) {
+      CHECK(tc_carrier_high(TC_BPC, TC_SYM_MARK, tenth) == 1);
+  }
   // MSF 0B=1 with A=0: off, on, off.
   CHECK_STR(tc_shape(TC_MSF, 2), "LHLHHHHHHH");
   // Out of range falls back to an unmodulated carrier.
